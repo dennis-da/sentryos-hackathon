@@ -1,0 +1,302 @@
+{
+  "title": "POC Success Tracker - Performance Dashboard",
+  "description": "Tracks POC creation, Gong transcript analysis (AI), test case completion, and business metrics",
+  "widgets": [
+    {
+      "title": "🤖 Claude API - Response Time",
+      "displayType": "line",
+      "widgetType": "discover",
+      "queries": [
+        {
+          "name": "p50 Response Time",
+          "fields": ["p50(span.duration)"],
+          "aggregates": ["p50(span.duration)"],
+          "columns": [],
+          "conditions": "span.op:ai.claude.messages.create",
+          "orderby": ""
+        },
+        {
+          "name": "p95 Response Time",
+          "fields": ["p95(span.duration)"],
+          "aggregates": ["p95(span.duration)"],
+          "columns": [],
+          "conditions": "span.op:ai.claude.messages.create",
+          "orderby": ""
+        },
+        {
+          "name": "p99 Response Time",
+          "fields": ["p99(span.duration)"],
+          "aggregates": ["p99(span.duration)"],
+          "columns": [],
+          "conditions": "span.op:ai.claude.messages.create",
+          "orderby": ""
+        }
+      ]
+    },
+    {
+      "title": "💰 Claude API - Daily Cost",
+      "displayType": "line",
+      "widgetType": "discover",
+      "queries": [
+        {
+          "name": "Total Cost (USD)",
+          "fields": ["sum(cost_usd)"],
+          "aggregates": ["sum(cost_usd)"],
+          "columns": [],
+          "conditions": "span.op:ai.claude.messages.create",
+          "orderby": ""
+        }
+      ]
+    },
+    {
+      "title": "🎯 Claude API - Token Usage",
+      "displayType": "line",
+      "widgetType": "discover",
+      "queries": [
+        {
+          "name": "Total Tokens",
+          "fields": ["sum(total_tokens)"],
+          "aggregates": ["sum(total_tokens)"],
+          "columns": [],
+          "conditions": "span.op:ai.claude.messages.create",
+          "orderby": ""
+        },
+        {
+          "name": "Input Tokens",
+          "fields": ["sum(input_tokens)"],
+          "aggregates": ["sum(input_tokens)"],
+          "columns": [],
+          "conditions": "span.op:ai.claude.messages.create",
+          "orderby": ""
+        },
+        {
+          "name": "Output Tokens",
+          "fields": ["sum(output_tokens)"],
+          "aggregates": ["sum(output_tokens)"],
+          "columns": [],
+          "conditions": "span.op:ai.claude.messages.create",
+          "orderby": ""
+        }
+      ]
+    },
+    {
+      "title": "📊 Analysis Quality - Success Criteria Generated",
+      "displayType": "line",
+      "widgetType": "discover",
+      "queries": [
+        {
+          "name": "Avg Success Criteria",
+          "fields": ["avg(success_criteria_count)"],
+          "aggregates": ["avg(success_criteria_count)"],
+          "columns": [],
+          "conditions": "span.op:ai.analyze",
+          "orderby": ""
+        }
+      ]
+    },
+    {
+      "title": "✅ Analysis Quality - Test Cases Generated",
+      "displayType": "line",
+      "widgetType": "discover",
+      "queries": [
+        {
+          "name": "Avg Test Cases",
+          "fields": ["avg(test_cases_generated)"],
+          "aggregates": ["avg(test_cases_generated)"],
+          "columns": [],
+          "conditions": "span.op:ai.analyze",
+          "orderby": ""
+        }
+      ]
+    },
+    {
+      "title": "🚀 POC Creation Rate",
+      "displayType": "line",
+      "widgetType": "discover",
+      "queries": [
+        {
+          "name": "POCs Created",
+          "fields": ["count()"],
+          "aggregates": ["count()"],
+          "columns": [],
+          "conditions": "span.op:poc.create span.status:ok",
+          "orderby": ""
+        }
+      ]
+    },
+    {
+      "title": "👥 New vs Returning Customers",
+      "displayType": "bar",
+      "widgetType": "discover",
+      "queries": [
+        {
+          "name": "Customer Type",
+          "fields": ["count()"],
+          "aggregates": ["count()"],
+          "columns": ["customer_is_new"],
+          "conditions": "span.op:poc.create",
+          "orderby": "-count()"
+        }
+      ]
+    },
+    {
+      "title": "📅 Average POC Duration (Days)",
+      "displayType": "big_number",
+      "widgetType": "discover",
+      "queries": [
+        {
+          "name": "Avg Duration",
+          "fields": ["avg(poc_duration_days)"],
+          "aggregates": ["avg(poc_duration_days)"],
+          "columns": [],
+          "conditions": "span.op:poc.create",
+          "orderby": ""
+        }
+      ]
+    },
+    {
+      "title": "✓ Test Case Completion Rate",
+      "displayType": "line",
+      "widgetType": "discover",
+      "queries": [
+        {
+          "name": "Completions",
+          "fields": ["count()"],
+          "aggregates": ["count()"],
+          "columns": [],
+          "conditions": "span.op:testcase.toggle is_completing:true",
+          "orderby": ""
+        },
+        {
+          "name": "Un-completions",
+          "fields": ["count()"],
+          "aggregates": ["count()"],
+          "columns": [],
+          "conditions": "span.op:testcase.toggle is_completing:false",
+          "orderby": ""
+        }
+      ]
+    },
+    {
+      "title": "📁 Test Cases by Category",
+      "displayType": "bar",
+      "widgetType": "discover",
+      "queries": [
+        {
+          "name": "Completions by Category",
+          "fields": ["count()"],
+          "aggregates": ["count()"],
+          "columns": ["test_case_category"],
+          "conditions": "span.op:testcase.toggle is_completing:true",
+          "orderby": "-count()"
+        }
+      ]
+    },
+    {
+      "title": "🎯 POC Completion Progress",
+      "displayType": "line",
+      "widgetType": "discover",
+      "queries": [
+        {
+          "name": "Avg Completion %",
+          "fields": ["avg(poc_completion_percentage)"],
+          "aggregates": ["avg(poc_completion_percentage)"],
+          "columns": [],
+          "conditions": "span.op:db.poc.recalculate",
+          "orderby": ""
+        }
+      ]
+    },
+    {
+      "title": "⚡ API Response Times",
+      "displayType": "line",
+      "widgetType": "discover",
+      "queries": [
+        {
+          "name": "POC Creation",
+          "fields": ["p95(span.duration)"],
+          "aggregates": ["p95(span.duration)"],
+          "columns": [],
+          "conditions": "span.op:poc.create",
+          "orderby": ""
+        },
+        {
+          "name": "Gong Analysis",
+          "fields": ["p95(span.duration)"],
+          "aggregates": ["p95(span.duration)"],
+          "columns": [],
+          "conditions": "span.op:ai.analyze",
+          "orderby": ""
+        },
+        {
+          "name": "Test Case Toggle",
+          "fields": ["p95(span.duration)"],
+          "aggregates": ["p95(span.duration)"],
+          "columns": [],
+          "conditions": "span.op:testcase.toggle",
+          "orderby": ""
+        }
+      ]
+    },
+    {
+      "title": "❌ Error Rate by Operation",
+      "displayType": "bar",
+      "widgetType": "discover",
+      "queries": [
+        {
+          "name": "Errors",
+          "fields": ["count()"],
+          "aggregates": ["count()"],
+          "columns": ["span.op"],
+          "conditions": "span.status:error",
+          "orderby": "-count()"
+        }
+      ]
+    },
+    {
+      "title": "📈 Total Claude API Cost (Today)",
+      "displayType": "big_number",
+      "widgetType": "discover",
+      "queries": [
+        {
+          "name": "Cost Today",
+          "fields": ["sum(cost_usd)"],
+          "aggregates": ["sum(cost_usd)"],
+          "columns": [],
+          "conditions": "span.op:ai.claude.messages.create",
+          "orderby": ""
+        }
+      ]
+    },
+    {
+      "title": "🔢 Total Tokens Used (Today)",
+      "displayType": "big_number",
+      "widgetType": "discover",
+      "queries": [
+        {
+          "name": "Tokens Today",
+          "fields": ["sum(total_tokens)"],
+          "aggregates": ["sum(total_tokens)"],
+          "columns": [],
+          "conditions": "span.op:ai.claude.messages.create",
+          "orderby": ""
+        }
+      ]
+    },
+    {
+      "title": "🎉 POCs Created (This Week)",
+      "displayType": "big_number",
+      "widgetType": "discover",
+      "queries": [
+        {
+          "name": "POCs This Week",
+          "fields": ["count()"],
+          "aggregates": ["count()"],
+          "columns": [],
+          "conditions": "span.op:poc.create",
+          "orderby": ""
+        }
+      ]
+    }
+  ]
+}

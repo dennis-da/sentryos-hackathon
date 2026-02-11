@@ -1,0 +1,24 @@
+import 'next-auth';
+import 'next-auth/jwt';
+
+declare module 'next-auth' {
+  interface Session {
+    user: {
+      id: string;
+      email: string;
+      name?: string | null;
+      image?: string | null;
+      role: 'sentry_team' | 'customer';
+    };
+  }
+
+  interface User {
+    role: 'sentry_team' | 'customer';
+  }
+}
+
+declare module 'next-auth/jwt' {
+  interface JWT {
+    role?: 'sentry_team' | 'customer';
+  }
+}

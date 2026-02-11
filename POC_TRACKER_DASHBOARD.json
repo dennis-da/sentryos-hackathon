@@ -1,0 +1,483 @@
+{
+  "title": "POC Success Tracker - AI & Business Metrics",
+  "filters": {},
+  "projects": [],
+  "widgets": [
+    {
+      "title": "🤖 Claude API Response Time (p50, p95, p99)",
+      "description": "Track Claude API performance across call types",
+      "interval": "1h",
+      "queries": [
+        {
+          "aggregates": ["p50(span.duration)", "p95(span.duration)", "p99(span.duration)"],
+          "columns": [],
+          "conditions": "span.op:ai.claude.messages.create",
+          "name": "",
+          "orderby": "-p95(span.duration)",
+          "fieldAliases": [],
+          "fields": ["p50(span.duration)", "p95(span.duration)", "p99(span.duration)"]
+        }
+      ],
+      "displayType": "line",
+      "widgetType": "spans",
+      "layout": {
+        "minH": 2,
+        "w": 2,
+        "x": 0,
+        "h": 2,
+        "y": 0
+      }
+    },
+    {
+      "title": "💰 Claude API Cost Over Time",
+      "description": "Daily AI spending tracking",
+      "interval": "1h",
+      "queries": [
+        {
+          "aggregates": ["sum(measurements.cost_usd)"],
+          "columns": [],
+          "conditions": "span.op:ai.claude.messages.create",
+          "name": "Total Cost",
+          "orderby": "",
+          "fieldAliases": [],
+          "fields": ["sum(measurements.cost_usd)"]
+        }
+      ],
+      "displayType": "area",
+      "widgetType": "spans",
+      "layout": {
+        "minH": 2,
+        "w": 2,
+        "x": 2,
+        "h": 2,
+        "y": 0
+      }
+    },
+    {
+      "title": "🎯 Claude API Token Usage",
+      "description": "Input vs Output tokens",
+      "interval": "1h",
+      "queries": [
+        {
+          "aggregates": ["sum(measurements.input_tokens)", "sum(measurements.output_tokens)"],
+          "columns": [],
+          "conditions": "span.op:ai.claude.messages.create",
+          "name": "",
+          "orderby": "",
+          "fieldAliases": [],
+          "fields": ["sum(measurements.input_tokens)", "sum(measurements.output_tokens)"]
+        }
+      ],
+      "displayType": "area",
+      "widgetType": "spans",
+      "layout": {
+        "minH": 2,
+        "w": 2,
+        "x": 4,
+        "h": 2,
+        "y": 0
+      }
+    },
+    {
+      "title": "📊 Analysis Quality: Success Criteria Generated",
+      "description": "Average success criteria per analysis",
+      "interval": "1h",
+      "queries": [
+        {
+          "aggregates": ["avg(measurements.success_criteria_count)"],
+          "columns": [],
+          "conditions": "span.op:ai.analyze",
+          "name": "",
+          "orderby": "",
+          "fieldAliases": [],
+          "fields": ["avg(measurements.success_criteria_count)"]
+        }
+      ],
+      "displayType": "line",
+      "widgetType": "spans",
+      "layout": {
+        "minH": 2,
+        "w": 2,
+        "x": 0,
+        "h": 2,
+        "y": 2
+      }
+    },
+    {
+      "title": "✅ Analysis Quality: Test Cases Generated",
+      "description": "Average test cases per analysis",
+      "interval": "1h",
+      "queries": [
+        {
+          "aggregates": ["avg(measurements.test_cases_generated)"],
+          "columns": [],
+          "conditions": "span.op:ai.analyze",
+          "name": "",
+          "orderby": "",
+          "fieldAliases": [],
+          "fields": ["avg(measurements.test_cases_generated)"]
+        }
+      ],
+      "displayType": "line",
+      "widgetType": "spans",
+      "layout": {
+        "minH": 2,
+        "w": 2,
+        "x": 2,
+        "h": 2,
+        "y": 2
+      }
+    },
+    {
+      "title": "🚀 POC Creation Rate",
+      "description": "POCs created over time",
+      "interval": "1h",
+      "queries": [
+        {
+          "aggregates": ["count()"],
+          "columns": [],
+          "conditions": "span.op:poc.create span.status:ok",
+          "name": "",
+          "orderby": "",
+          "fieldAliases": [],
+          "fields": ["count()"]
+        }
+      ],
+      "displayType": "area",
+      "widgetType": "spans",
+      "layout": {
+        "minH": 2,
+        "w": 2,
+        "x": 4,
+        "h": 2,
+        "y": 2
+      }
+    },
+    {
+      "title": "👥 New vs Returning Customers",
+      "description": "Customer acquisition tracking",
+      "interval": "1h",
+      "queries": [
+        {
+          "aggregates": ["count()"],
+          "columns": ["customer_is_new"],
+          "conditions": "span.op:poc.create",
+          "name": "",
+          "orderby": "-count()",
+          "fieldAliases": [],
+          "fields": ["customer_is_new", "count()"]
+        }
+      ],
+      "displayType": "bar",
+      "widgetType": "spans",
+      "layout": {
+        "minH": 2,
+        "w": 2,
+        "x": 0,
+        "h": 2,
+        "y": 4
+      }
+    },
+    {
+      "title": "📅 Average POC Duration",
+      "description": "Typical POC length in days",
+      "interval": "1h",
+      "queries": [
+        {
+          "aggregates": ["avg(measurements.poc_duration_days)"],
+          "columns": [],
+          "conditions": "span.op:poc.create",
+          "name": "",
+          "orderby": "",
+          "fieldAliases": [],
+          "fields": ["avg(measurements.poc_duration_days)"]
+        }
+      ],
+      "displayType": "line",
+      "widgetType": "spans",
+      "layout": {
+        "minH": 2,
+        "w": 2,
+        "x": 2,
+        "h": 2,
+        "y": 4
+      }
+    },
+    {
+      "title": "✓ Test Case Completion vs Uncompletion",
+      "description": "Test case engagement tracking",
+      "interval": "1h",
+      "queries": [
+        {
+          "aggregates": ["count()"],
+          "columns": ["is_completing"],
+          "conditions": "span.op:testcase.toggle",
+          "name": "",
+          "orderby": "-count()",
+          "fieldAliases": [],
+          "fields": ["is_completing", "count()"]
+        }
+      ],
+      "displayType": "area",
+      "widgetType": "spans",
+      "layout": {
+        "minH": 2,
+        "w": 2,
+        "x": 4,
+        "h": 2,
+        "y": 4
+      }
+    },
+    {
+      "title": "📁 Test Case Completions by Category",
+      "description": "Most completed test case types",
+      "interval": "1h",
+      "queries": [
+        {
+          "aggregates": ["count()"],
+          "columns": ["test_case_category"],
+          "conditions": "span.op:testcase.toggle is_completing:true",
+          "name": "",
+          "orderby": "-count()",
+          "fieldAliases": [],
+          "fields": ["test_case_category", "count()"]
+        }
+      ],
+      "displayType": "bar",
+      "widgetType": "spans",
+      "layout": {
+        "minH": 2,
+        "w": 2,
+        "x": 0,
+        "h": 2,
+        "y": 6
+      }
+    },
+    {
+      "title": "🎯 POC Completion Progress",
+      "description": "Average completion percentage",
+      "interval": "1h",
+      "queries": [
+        {
+          "aggregates": ["avg(measurements.poc_completion_percentage)"],
+          "columns": [],
+          "conditions": "span.op:db.poc.recalculate",
+          "name": "",
+          "orderby": "",
+          "fieldAliases": [],
+          "fields": ["avg(measurements.poc_completion_percentage)"]
+        }
+      ],
+      "displayType": "line",
+      "widgetType": "spans",
+      "layout": {
+        "minH": 2,
+        "w": 2,
+        "x": 2,
+        "h": 2,
+        "y": 6
+      }
+    },
+    {
+      "title": "⚡ API Response Times by Operation",
+      "description": "p95 latency for key operations",
+      "interval": "1h",
+      "queries": [
+        {
+          "aggregates": ["p95(span.duration)"],
+          "columns": ["span.op"],
+          "conditions": "span.op:[poc.create,ai.analyze,testcase.toggle]",
+          "name": "",
+          "orderby": "-p95(span.duration)",
+          "fieldAliases": [],
+          "fields": ["span.op", "p95(span.duration)"]
+        }
+      ],
+      "displayType": "line",
+      "widgetType": "spans",
+      "layout": {
+        "minH": 2,
+        "w": 2,
+        "x": 4,
+        "h": 2,
+        "y": 6
+      }
+    },
+    {
+      "title": "❌ Error Rate by Operation",
+      "description": "Failed operations tracking",
+      "interval": "1h",
+      "queries": [
+        {
+          "aggregates": ["count()"],
+          "columns": ["span.op"],
+          "conditions": "span.status:error",
+          "name": "",
+          "orderby": "-count()",
+          "fieldAliases": [],
+          "fields": ["span.op", "count()"]
+        }
+      ],
+      "displayType": "bar",
+      "widgetType": "spans",
+      "layout": {
+        "minH": 2,
+        "w": 2,
+        "x": 0,
+        "h": 2,
+        "y": 8
+      }
+    },
+    {
+      "title": "🔍 Claude API Calls by Call Type",
+      "description": "Distribution of analysis types",
+      "interval": "1h",
+      "queries": [
+        {
+          "aggregates": ["count()"],
+          "columns": ["call_type"],
+          "conditions": "span.op:ai.analyze",
+          "name": "",
+          "orderby": "-count()",
+          "fieldAliases": [],
+          "fields": ["call_type", "count()"]
+        }
+      ],
+      "displayType": "bar",
+      "widgetType": "spans",
+      "layout": {
+        "minH": 2,
+        "w": 2,
+        "x": 2,
+        "h": 2,
+        "y": 8
+      }
+    },
+    {
+      "title": "📈 POC Health Score Distribution",
+      "description": "Track POC health over time",
+      "interval": "1h",
+      "queries": [
+        {
+          "aggregates": ["avg(measurements.initial_health_score)"],
+          "columns": [],
+          "conditions": "span.op:db.poc.create",
+          "name": "",
+          "orderby": "",
+          "fieldAliases": [],
+          "fields": ["avg(measurements.initial_health_score)"]
+        }
+      ],
+      "displayType": "line",
+      "widgetType": "spans",
+      "layout": {
+        "minH": 2,
+        "w": 2,
+        "x": 4,
+        "h": 2,
+        "y": 8
+      }
+    },
+    {
+      "title": "🆘 Application Errors",
+      "description": "All application errors",
+      "interval": "1h",
+      "queries": [
+        {
+          "aggregates": ["count()"],
+          "columns": ["issue", "title"],
+          "conditions": "",
+          "name": "",
+          "orderby": "-count()",
+          "fieldAliases": ["", ""],
+          "fields": ["issue", "title", "count()"]
+        }
+      ],
+      "displayType": "area",
+      "widgetType": "error-events",
+      "layout": {
+        "minH": 2,
+        "w": 3,
+        "x": 0,
+        "h": 2,
+        "y": 10
+      }
+    },
+    {
+      "title": "💵 Total Claude API Cost (24h)",
+      "description": "Daily AI spending",
+      "interval": "1h",
+      "queries": [
+        {
+          "aggregates": ["sum(measurements.cost_usd)"],
+          "columns": [],
+          "conditions": "span.op:ai.claude.messages.create",
+          "name": "",
+          "orderby": "",
+          "fieldAliases": [],
+          "fields": ["sum(measurements.cost_usd)"]
+        }
+      ],
+      "displayType": "big_number",
+      "widgetType": "spans",
+      "layout": {
+        "minH": 2,
+        "w": 1,
+        "x": 3,
+        "h": 2,
+        "y": 10
+      }
+    },
+    {
+      "title": "🔢 Total Tokens Used (24h)",
+      "description": "Daily token consumption",
+      "interval": "1h",
+      "queries": [
+        {
+          "aggregates": ["sum(measurements.total_tokens)"],
+          "columns": [],
+          "conditions": "span.op:ai.claude.messages.create",
+          "name": "",
+          "orderby": "",
+          "fieldAliases": [],
+          "fields": ["sum(measurements.total_tokens)"]
+        }
+      ],
+      "displayType": "big_number",
+      "widgetType": "spans",
+      "layout": {
+        "minH": 2,
+        "w": 1,
+        "x": 4,
+        "h": 2,
+        "y": 10
+      }
+    },
+    {
+      "title": "🎉 POCs Created (This Week)",
+      "description": "Weekly POC creation count",
+      "interval": "1h",
+      "queries": [
+        {
+          "aggregates": ["count()"],
+          "columns": [],
+          "conditions": "span.op:poc.create",
+          "name": "",
+          "orderby": "",
+          "fieldAliases": [],
+          "fields": ["count()"]
+        }
+      ],
+      "displayType": "big_number",
+      "widgetType": "spans",
+      "layout": {
+        "minH": 2,
+        "w": 1,
+        "x": 5,
+        "h": 2,
+        "y": 10
+      }
+    }
+  ],
+  "environment": []
+}
